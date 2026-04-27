@@ -23,11 +23,11 @@ classifiers = [
 dynamic = ["version"]
 
 [project.urls]
-Homepage      = "https://github.com/wiseaidotdev/arc-agi"
-Repository    = "https://github.com/wiseaidotdev/arc-agi"
+Homepage      = "https://github.com/wiseaidotdev/arc-agi-rs"
+Repository    = "https://github.com/wiseaidotdev/arc-agi-rs"
 Documentation = "https://docs.rs/arc-agi-rs"
-Issues        = "https://github.com/wiseaidotdev/arc-agi/issues"
-Changelog     = "https://github.com/wiseaidotdev/arc-agi/releases"
+Issues        = "https://github.com/wiseaidotdev/arc-agi-rs/issues"
+Changelog     = "https://github.com/wiseaidotdev/arc-agi-rs/releases"
 
 [tool.maturin]
 features     = ["python"]
