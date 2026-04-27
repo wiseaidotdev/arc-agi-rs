@@ -1,0 +1,35 @@
+[build-system]
+requires = ["maturin>=1.13"]
+build-backend = "maturin"
+
+[project]
+name = "arc-agi-rs"
+requires-python = ">=3.12"
+description = "🤖 A fast, pure-Rust Python client for the ARC-AGI-3 API."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Mahmoud Harmouch", email = "oss@wiseai.dev" }]
+keywords = ["arc-agi", "ai", "games", "api", "client", "rust"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+]
+dynamic = ["version"]
+
+[project.urls]
+Homepage      = "https://github.com/wiseaidotdev/arc-agi"
+Repository    = "https://github.com/wiseaidotdev/arc-agi"
+Documentation = "https://docs.rs/arc-agi-rs"
+Issues        = "https://github.com/wiseaidotdev/arc-agi/issues"
+Changelog     = "https://github.com/wiseaidotdev/arc-agi/releases"
+
+[tool.maturin]
+features     = ["python"]
+module-name  = "arc_agi_rs._arc_agi_rs"
+python-source = "python"
