@@ -1,0 +1,76 @@
+[package]
+name = "arc-agi-rs"
+version = "0.1.0"
+authors = ["Mahmoud Harmouch <oss@wiseai.dev>"]
+edition = "2024"
+description = "🤖 A Rust client SDK for the ARC-AGI-3 API."
+license = "MIT"
+keywords = ["arc-agi", "ai", "games", "api", "client"]
+categories = [
+    "web-programming::http-client",
+    "network-programming",
+    "api-bindings",
+]
+exclude = [
+    "/tests",
+    ".*",
+    "/python",
+    "/bin",
+    "/assets",
+    "/debian",
+    "/rpm",
+    "NODE.md",
+    "PYTHON.md",
+    "package.json",
+    "package-lock.json",
+    "pyproject.toml",
+]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+chrono = { version = "0.4.44", features = ["serde"] }
+uuid = { version = "1.23.1", features = ["v4"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+anyhow = "1.0.102"
+urlencoding = "2.1.3"
+tokio = { version = "1.52.1", features = ["full"], optional = true }
+pyo3 = { version = "0.28.3", features = ["extension-module"], optional = true }
+napi = { version = "3.8.5", default-features = false, features = ["napi4", "serde-json"], optional = true }
+napi-derive = { version = "3.5.4", optional = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+reqwest = { version = "0.13.2", features = ["json", "cookies", "query"] }
+
+[build-dependencies]
+napi-build = { version = "2.3.1", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1.52.1", features = ["full"] }
+
+[features]
+default = []
+python = ["pyo3", "tokio"]
+node = ["napi", "napi-derive", "napi-build", "tokio"]
+native-binary = []
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[package.metadata.cargo-test]
+features = ["python"]
+
+[profile.release]
+opt-level = "z"
+debug = false
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+incremental = false
+
+[badges]
+maintenance = { status = "actively-developed" }
