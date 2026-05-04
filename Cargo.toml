@@ -38,7 +38,7 @@ anyhow = "1.0.102"
 urlencoding = "2.1.3"
 tokio = { version = "1.52.1", features = ["full"], optional = true }
 pyo3 = { version = "0.28.3", features = ["extension-module"], optional = true }
-napi = { version = "3.8.5", default-features = false, features = ["napi4", "serde-json"], optional = true }
+napi = { version = "3.8.6", default-features = false, features = ["napi4", "serde-json"], optional = true }
 napi-derive = { version = "3.5.4", optional = true }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
