@@ -42,7 +42,7 @@ napi = { version = "3.8.5", default-features = false, features = ["napi4", "serd
 napi-derive = { version = "3.5.4", optional = true }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-reqwest = { version = "0.13.2", features = ["json", "cookies", "query"] }
+reqwest = { version = "0.13.3", features = ["json", "cookies", "query"] }
 
 [build-dependencies]
 napi-build = { version = "2.3.1", optional = true }
